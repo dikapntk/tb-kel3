@@ -1,6 +1,6 @@
 # tb-kel3
 Tugas Besar cloud computing-kelompok 3 - sistem antrean puskesmas
-# NAMA SISTEM · Kelompok 3 (Kasus No. X)
+# NAMA SISTEM · Kelompok 3 (Kasus No. 3)
 
 Satu-dua kalimat: masalah organisasi yang diselesaikan sistem ini.
 
