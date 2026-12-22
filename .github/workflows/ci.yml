@@ -1,4 +1,4 @@
-# .github/workflows/ci.yml (P10 slide 7-9): build -> test -> push -> deploy
+# .github/workflows/ci.yml: build -> test -> push -> deploy
 name: ci-cd
 on:
   push: { branches: [main] }
@@ -13,8 +13,9 @@ jobs:
         run: |
           REPO="${GITHUB_REPOSITORY,,}"
           echo "IMAGE=ghcr.io/$REPO:${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+          echo "IMAGE_LATEST=ghcr.io/$REPO:latest" >> "$GITHUB_ENV"
       - name: Build
-        run: docker build -t "$IMAGE" .
+        run: docker build -t "$IMAGE" -t "$IMAGE_LATEST" .
       - name: Test
         run: |
           docker compose up -d --wait
@@ -25,3 +26,9 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" \
             | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker push "$IMAGE"
+          docker push "$IMAGE_LATEST"
+      - name: Deploy
+        if: github.event_name == 'push'
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: npx -y @railway/cli@latest redeploy --service tb-kel3 --yes
