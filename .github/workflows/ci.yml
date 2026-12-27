@@ -47,4 +47,4 @@ jobs:
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
-          npx -y @railway/cli up --detach --service tb-kel3
+          npx -y @railway/cli@latest redeploy --service tb-kel3 --yes
