@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: read, packages: write }
     steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8   # v6.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
       # P12 slide 19: dependensi dicek setelah checkout, sebelum build
       - name: Scan dependensi (composer audit)
         run: >-
